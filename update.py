@@ -6,16 +6,275 @@ import sys
 import requests
 from bs4 import BeautifulSoup
 
-URL = "https://yenibeygir.com/jokey/10049/halis-karatas"
+BASE_URL = "https://yenibeygir.com"
+JOCKEY_URL = f"{BASE_URL}/jokey/10049/halis-karatas"
 DATA_PATH = "data.json"
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/126.0.0.0 Safari/537.36"
+    ),
     "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
 }
+TR_MONTHS = {
+    1: "Ocak", 2: "Şubat", 3: "Mart", 4: "Nisan",
+    5: "Mayıs", 6: "Haziran", 7: "Temmuz", 8: "Ağustos",
+    9: "Eylül", 10: "Ekim", 11: "Kasım", 12: "Aralık",
+}
+TR_DAYS = {
+    0: "Pazartesi", 1: "Salı", 2: "Çarşamba", 3: "Perşembe",
+    4: "Cuma", 5: "Cumartesi", 6: "Pazar",
+}
+CITY_NAMES = {
+    "istanbul": "İstanbul",
+    "ankara": "Ankara",
+    "izmir": "İzmir",
+    "adana": "Adana",
+    "bursa": "Bursa",
+    "kocaeli": "Kocaeli",
+    "antalya": "Antalya",
+    "sanliurfa": "Şanlıurfa",
+    "diyarbakir": "Diyarbakır",
+    "elazig": "Elazığ",
+}
+
 
 def clean_int(text):
     digits = re.sub(r"[^\d]", "", text or "")
     return int(digits) if digits else 0
+
+
+def normalize_tr(text):
+    t = (text or "").upper()
+    return (
+        t.replace("İ", "I").replace("Ş", "S").replace("Ğ", "G")
+        .replace("Ü", "U").replace("Ö", "O").replace("Ç", "C")
+    )
+
+
+def fetch_html(url):
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=25)
+        if resp.status_code == 200 and resp.text:
+            return resp.text
+    except Exception as e:
+        print(f"Fetch failed for {url}: {e}")
+    return None
+
+
+def parse_all_time_totals(html, current):
+    soup = BeautifulSoup(html, "html.parser")
+    parsed_total = None
+    parsed_breeds = []
+
+    for tbl in soup.find_all("table"):
+        temp_breeds = []
+        temp_total = None
+        for tr in tbl.find_all("tr"):
+            cols = [td.get_text(" ", strip=True) for td in tr.find_all(["td", "th"])]
+            if len(cols) < 7:
+                continue
+            label = cols[0].strip()
+            if label in ("İngiliz", "Arap"):
+                races = clean_int(cols[1])
+                first = clean_int(cols[2])
+                if races > 1000 and first > 100:
+                    temp_breeds.append({
+                        "name": label,
+                        "races": races,
+                        "first": first,
+                        "second": clean_int(cols[3]),
+                        "third": clean_int(cols[4]),
+                        "fourth": clean_int(cols[5]),
+                        "earnings": clean_int(cols[6]),
+                        "kp": clean_int(cols[7]) if len(cols) >= 8 else 0,
+                    })
+            elif label == "Toplam":
+                races = clean_int(cols[1])
+                first = clean_int(cols[2])
+                # Safety guard: never overwrite all-time stats with "Son 1 Yıl"
+                if races >= current["total"]["races"] and first >= current["total"]["first"]:
+                    temp_total = {
+                        "races": races,
+                        "first": first,
+                        "second": clean_int(cols[3]),
+                        "third": clean_int(cols[4]),
+                        "fourth": clean_int(cols[5]),
+                        "earnings": clean_int(cols[6]),
+                        "kp": clean_int(cols[7]) if len(cols) >= 8 else current["total"]["kp"],
+                    }
+        if temp_total:
+            parsed_total = temp_total
+            if len(temp_breeds) == 2:
+                parsed_breeds = temp_breeds
+            break
+
+    return parsed_total, parsed_breeds
+
+
+def detect_surface(text):
+    norm = normalize_tr(text)
+    if "SENTETIK" in norm or re.search(r"\bSEN\b", norm):
+        return "Sentetik"
+    if "CIM" in norm:
+        return "Çim"
+    return "Kum"
+
+
+def parse_city_links(day_html, date_slug):
+    soup = BeautifulSoup(day_html, "html.parser")
+    slugs = []
+    pattern = re.compile(rf"/{re.escape(date_slug)}/([a-z]+)/?$")
+    for a in soup.find_all("a", href=True):
+        m = pattern.search(a["href"].lower())
+        if m:
+            city_slug = m.group(1)
+            if city_slug in CITY_NAMES and city_slug not in slugs:
+                slugs.append(city_slug)
+    return slugs
+
+
+def parse_rides_from_city_page(html, target_date, city_name, now_tr):
+    soup = BeautifulSoup(html, "html.parser")
+    rides = []
+    seen_keys = set()
+
+    # Every horse row that links to halis-karatas or explicitly names H.KARATAŞ / HALİS KARATAŞ
+    for tr in soup.find_all("tr"):
+        row_text = tr.get_text(" ", strip=True)
+        norm_row = normalize_tr(row_text)
+        has_jockey_link = bool(tr.find("a", href=re.compile(r"/jokey/10049/")))
+        has_jockey_text = bool(re.search(r"\bH\.?\s*KARATAS\b|\bHALIS\s+KARATAS\b", norm_row))
+        if not (has_jockey_link or has_jockey_text):
+            continue
+        if "(KOSMAZ)" in norm_row:
+            continue
+
+        tds = tr.find_all("td")
+        if len(tds) < 4:
+            continue
+
+        # Horse name: prefer /at/ link text
+        horse_link = tr.find("a", href=re.compile(r"/at/\d+/"))
+        horse = horse_link.get_text(" ", strip=True) if horse_link else ""
+        horse = re.sub(r"\s*₺\s*", "", horse).strip()
+        if not horse or len(horse) < 2:
+            continue
+
+        # Weight & handicap heuristic from row cells
+        cell_texts = [td.get_text(" ", strip=True) for td in tds]
+        weight = "-"
+        hnd = "-"
+        for c in cell_texts:
+            if weight == "-" and re.fullmatch(r"(?:4[5-9]|5\d|6\d|7[0-2])(?:,\d)?", c):
+                weight = c
+            elif hnd == "-" and re.fullmatch(r"\d{1,3}", c) and 1 <= int(c) <= 130:
+                if c != cell_texts[0] and c != weight:
+                    hnd = c
+
+        # Walk up to find the nearest preceding race header (contains time, distance, surface, race type)
+        race_header = ""
+        table = tr.find_parent("table")
+        if table:
+            prev = table
+            for _ in range(5):
+                prev = prev.find_previous_sibling()
+                if prev is None:
+                    break
+                txt = prev.get_text(" ", strip=True)
+                if re.search(r"\b(1[0-9]{3}|2[0-9]{3}|800|900)\s*(Kum|Sentetik|Çim|Sen)", txt, re.I):
+                    race_header = txt
+                    break
+
+        time_m = re.search(r"\b([01]\d|2[0-3]):([0-5]\d)\b", race_header)
+        hour_str = time_m.group(0) if time_m else "14:00"
+        h_num, m_num = map(int, hour_str.split(":"))
+
+        ride_dt = datetime.datetime(
+            target_date.year, target_date.month, target_date.day,
+            h_num, m_num, 0,
+            tzinfo=datetime.timezone(datetime.timedelta(hours=3)),
+        )
+        # Skip races that started more than 10 minutes ago
+        if ride_dt < now_tr - datetime.timedelta(minutes=10):
+            continue
+
+        dist_m = re.search(r"\b(8\d\d|9\d\d|1\d{3}|2\d{3}|3\d{3})\b", race_header)
+        distance = dist_m.group(1) if dist_m else ""
+        surface = detect_surface(race_header)
+
+        race_no_m = re.search(r"(\d+\.\s*Koşu)", race_header, re.I)
+        race_no = race_no_m.group(1) if race_no_m else "Koşu"
+
+        race_type = "Koşu"
+        type_m = re.search(
+            r"(Grup\s*\d+|KV[-\s]?\d+|ŞARTLI\s*\d+[^\d₺]*|Handikap\s*\d+[^\d₺]*|Maiden[^\d₺]*|SATIŞ\s*\d+[^\d₺]*)",
+            race_header,
+            re.I,
+        )
+        if type_m:
+            race_type = re.sub(r"\s+", " ", type_m.group(1)).strip(" -·|")
+
+        dedupe_key = (target_date.isoformat(), city_name, horse.upper(), hour_str)
+        if dedupe_key in seen_keys:
+            continue
+        seen_keys.add(dedupe_key)
+
+        rides.append({
+            "id": f"ride-{len(rides) + 1}",
+            "dateISO": ride_dt.isoformat(),
+            "dateLabel": target_date.strftime("%d.%m.%Y"),
+            "time": hour_str,
+            "city": city_name,
+            "raceNo": race_no,
+            "raceType": race_type,
+            "distance": distance,
+            "surface": surface,
+            "horse": horse.upper(),
+            "weight": weight,
+            "hnd": hnd,
+        })
+
+    return rides
+
+
+def fetch_upcoming_rides(now_tr):
+    all_rides = []
+    for day_offset in range(0, 5):
+        target_date = (now_tr + datetime.timedelta(days=day_offset)).date()
+        date_slug = target_date.strftime("%d-%m-%Y")
+        day_html = fetch_html(f"{BASE_URL}/{date_slug}")
+        if not day_html:
+            continue
+
+        city_slugs = parse_city_links(day_html, date_slug)
+        for city_slug in city_slugs:
+            city_html = fetch_html(f"{BASE_URL}/{date_slug}/{city_slug}")
+            if not city_html:
+                continue
+            city_name = CITY_NAMES[city_slug]
+            rides = parse_rides_from_city_page(city_html, target_date, city_name, now_tr)
+            all_rides.extend(rides)
+
+    all_rides.sort(key=lambda r: r["dateISO"])
+    for idx, r in enumerate(all_rides, start=1):
+        r["id"] = f"ride-{idx}"
+    return all_rides
+
+
+def build_program_label(rides):
+    if not rides:
+        return None
+    first = rides[0]
+    dt = datetime.datetime.fromisoformat(first["dateISO"])
+    cities = []
+    for r in rides:
+        if r["dateLabel"] == first["dateLabel"] and r["city"] not in cities:
+            cities.append(r["city"])
+    city_str = " / ".join(cities)
+    return f"{dt.day} {TR_MONTHS[dt.month]} {dt.year} {TR_DAYS[dt.weekday()]} · {city_str} Programı"
+
 
 def main():
     if not os.path.exists(DATA_PATH):
@@ -25,78 +284,48 @@ def main():
     with open(DATA_PATH, "r", encoding="utf-8") as f:
         current = json.load(f)
 
-    try:
-        resp = requests.get(URL, headers=HEADERS, timeout=25)
-        resp.raise_for_status()
-    except Exception as e:
-        print(f"Fetch failed (keeping existing data.json): {e}")
-        return
-
-    soup = BeautifulSoup(resp.text, "html.parser")
+    now_tr = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
     updated = False
 
-    # Try parsing the all-time totals row ("Toplam") from stats tables
-    tables = soup.find_all("table")
-    parsed_total = None
-    parsed_breeds = []
+    # 1. Update All-Time totals (keeps current["firstOffset"] untouched)
+    jockey_html = fetch_html(JOCKEY_URL)
+    if jockey_html:
+        parsed_total, parsed_breeds = parse_all_time_totals(jockey_html, current)
+        if parsed_total:
+            current["total"] = parsed_total
+            if parsed_breeds:
+                current["breeds"] = parsed_breeds
+            updated = True
+            offset = current.get("firstOffset", 0)
+            print(
+                f"Updated totals: raw={parsed_total['first']} "
+                f"(displayed={parsed_total['first'] + offset}) / {parsed_total['races']} races"
+            )
+        else:
+            print("All-time totals not newer or not in initial HTML; keeping existing totals.")
 
-    for tbl in tables:
-        rows = tbl.find_all("tr")
-        temp_breeds = []
-        temp_total = None
-        for tr in rows:
-            cols = [td.get_text(" ", strip=True) for td in tr.find_all(["td", "th"])]
-            if len(cols) >= 7:
-                label = cols[0].strip()
-                if label in ("İngiliz", "Arap"):
-                    races = clean_int(cols[1])
-                    first = clean_int(cols[2])
-                    if races > 1000 and first > 100:
-                        temp_breeds.append({
-                            "name": label,
-                            "races": races,
-                            "first": first,
-                            "second": clean_int(cols[3]),
-                            "third": clean_int(cols[4]),
-                            "fourth": clean_int(cols[5]),
-                            "earnings": clean_int(cols[6]),
-                            "kp": clean_int(cols[7]) if len(cols) >= 8 else 0,
-                        })
-                elif label == "Toplam":
-                    races = clean_int(cols[1])
-                    first = clean_int(cols[2])
-                    # Guard against accidentally overwriting all-time stats with "Son 1 Yıl"
-                    if races >= current["total"]["races"] and first >= current["total"]["first"]:
-                        temp_total = {
-                            "races": races,
-                            "first": first,
-                            "second": clean_int(cols[3]),
-                            "third": clean_int(cols[4]),
-                            "fourth": clean_int(cols[5]),
-                            "earnings": clean_int(cols[6]),
-                            "kp": clean_int(cols[7]) if len(cols) >= 8 else current["total"]["kp"],
-                        }
-        if temp_total:
-            parsed_total = temp_total
-            if len(temp_breeds) == 2:
-                parsed_breeds = temp_breeds
-            break
-
-    if parsed_total:
-        current["total"] = parsed_total
-        if parsed_breeds:
-            current["breeds"] = parsed_breeds
-        updated = True
-        print(f"Updated totals: {parsed_total['first']} wins / {parsed_total['races']} races")
-    else:
-        print("All-time table not matched or no newer totals found; keeping existing totals.")
+    # 2. Update upcoming rides for today + next 4 days
+    try:
+        upcoming = fetch_upcoming_rides(now_tr)
+        if upcoming:
+            current["upcomingRides"] = upcoming
+            label = build_program_label(upcoming)
+            if label:
+                current["upcomingProgramLabel"] = label
+            updated = True
+            print(f"Updated upcomingRides: {len(upcoming)} races ({label})")
+        else:
+            print("No upcoming rides matched; keeping existing upcomingRides.")
+    except Exception as e:
+        print(f"Upcoming rides update skipped due to error: {e}")
 
     if updated:
-        now_tr = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
         current["updatedAt"] = now_tr.strftime("%d.%m.%Y")
         with open(DATA_PATH, "w", encoding="utf-8") as f:
             json.dump(current, f, ensure_ascii=False, indent=2)
+            f.write("\n")
         print("Saved updated data.json")
+
 
 if __name__ == "__main__":
     main()

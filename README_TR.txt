@@ -1,18 +1,18 @@
-HALİS KARATAŞ | COUNTER — ÜCRETSİZ OTOMATİK GÜNCELLENEN PAKET (GitHub Pages)
+HALİS KARATAŞ | COUNTER — GÜNCEL PAKET (v2)
+================================================
+Canlı Site (Önizleme Kartlı):
+https://yasarsapar-ops.github.io/halis-karatas-sayac/?v=2
 
-Bu paket kredi gerektirmez, tamamen ücretsizdir ve günde 2 kez (TSİ 09:00 ve 19:00) verileri otomatik kontrol edip siteyi kendiliğinden günceller.
+İçindeki Dosyalar:
+- index.html (Güncel tasarım: ortalı üst başlık, EL NİNO fotoğraf yazısı, 7.292 sayaç, 7.300 hedefi, buz mavisi at kartları, sosyal medya etiketleri)
+- data.json (firstOffset: 90 dahil güncel başlangıç verisi)
+- update.py (Günde 2 kez toplam galibiyetleri + koşacak atları otomatik günceller)
+- og-image.jpg (WhatsApp & X siyah önizleme kartı)
+- .github/workflows/update.yml (09:00 ve 19:00 TSİ otomatik çalıştırma)
 
-KURULUM (4 ADIM):
-1. https://github.com adresinden ücretsiz hesap açın ve yeni bir "Public" repo oluşturun (ör. halis-karatas-sayac).
-2. Bu ZIP'in içindeki tüm dosya ve klasörleri (.github klasörü dahil) repoya yükleyin:
-   - index.html
-   - data.json
-   - update.py
-   - og-image.jpg
-   - .github/workflows/update.yml
-3. Repo ayarlarından Settings > Pages > Source kısmını "Deploy from a branch", Branch kısmını "main / (root)" seçip Save deyin.
-   Birkaç dakika içinde canlı linkiniz hazır olur: https://KULLANICIADINIZ.github.io/halis-karatas-sayac/
-4. Actions sekmesinden "Gunluk Otomatik Guncelleme" akışını açıp "Run workflow" diyerek ilk güncellemeyi hemen test edebilirsiniz.
-
-Not: Önizleme kartının WhatsApp'ta kesin çıkması için index.html içindeki og:image adresini kendi github.io linkinizle değiştirin:
-https://KULLANICIADINIZ.github.io/halis-karatas-sayac/og-image.jpg
+GitHub'a Yükleme (Sadece Değişen 3 Dosya):
+Depoda zaten og-image.jpg ve .github/workflows/update.yml yüklü olduğu için
+yalnızca şu 3 dosyayı Ekle -> Dosya yükle ile değiştirip Commit changes yapman yeterli:
+1. index.html
+2. data.json
+3. update.py
