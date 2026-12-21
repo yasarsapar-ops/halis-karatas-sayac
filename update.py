@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 BASE_URL = "https://yenibeygir.com"
 JOCKEY_URL = f"{BASE_URL}/jokey/10049/halis-karatas"
 DATA_PATH = "data.json"
+JOCKEY_LINK_RE = re.compile(r"/jokey/10049(?:/|$)", re.I)
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -135,19 +136,29 @@ def parse_city_links(day_html, date_slug):
     return slugs
 
 
+def is_halis_karatas_jockey_row(tr):
+    """Return True ONLY when the row's jockey link is Halis Karataş (/jokey/10049/).
+
+    Never match plain text across the full row so trainers (antrenör), owners (sahip),
+    or other jockeys sharing the Karataş surname are strictly excluded.
+    """
+    return bool(tr.find("a", href=JOCKEY_LINK_RE))
+
+
 def parse_rides_from_city_page(html, target_date, city_name, now_tr):
     soup = BeautifulSoup(html, "html.parser")
     rides = []
     seen_keys = set()
 
-    # Every horse row that links to halis-karatas or explicitly names H.KARATAŞ / HALİS KARATAŞ
+    # Only match leaf horse rows where the JOCKEY link is strictly Halis Karataş (/jokey/10049/)
     for tr in soup.find_all("tr"):
+        if tr.find("tr"):
+            continue
+        if not is_halis_karatas_jockey_row(tr):
+            continue
+
         row_text = tr.get_text(" ", strip=True)
         norm_row = normalize_tr(row_text)
-        has_jockey_link = bool(tr.find("a", href=re.compile(r"/jokey/10049/")))
-        has_jockey_text = bool(re.search(r"\bH\.?\s*KARATAS\b|\bHALIS\s+KARATAS\b", norm_row))
-        if not (has_jockey_link or has_jockey_text):
-            continue
         if "(KOSMAZ)" in norm_row:
             continue
 
