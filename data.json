@@ -1,0 +1,93 @@
+{
+  "updatedAt": "21.12.2026",
+  "upcomingProgramLabel": "23 Aralık 2026 Çarşamba · İstanbul Veliefendi Programı",
+  "total": {
+    "races": 26192,
+    "first": 7202,
+    "second": 5063,
+    "third": 3900,
+    "fourth": 2949,
+    "earnings": 938146077,
+    "kp": 20
+  },
+  "breeds": [
+    {
+      "name": "İngiliz",
+      "races": 16089,
+      "first": 4382,
+      "second": 3091,
+      "third": 2346,
+      "fourth": 1838,
+      "earnings": 648946309,
+      "kp": 19
+    },
+    {
+      "name": "Arap",
+      "races": 10103,
+      "first": 2820,
+      "second": 1972,
+      "third": 1554,
+      "fourth": 1111,
+      "earnings": 289199768,
+      "kp": 20
+    }
+  ],
+  "upcomingRides": [
+    {
+      "id": "ride-1",
+      "dateISO": "2026-12-23T14:30:00+03:00",
+      "dateLabel": "23.12.2026",
+      "time": "14:30",
+      "city": "İstanbul",
+      "raceNo": "1. Koşu",
+      "raceType": "ŞARTLI 4",
+      "distance": "1200",
+      "surface": "Kum",
+      "horse": "THIS CHARMING MAN",
+      "weight": "58",
+      "hnd": "60"
+    },
+    {
+      "id": "ride-2",
+      "dateISO": "2026-12-23T15:00:00+03:00",
+      "dateLabel": "23.12.2026",
+      "time": "15:00",
+      "city": "İstanbul",
+      "raceNo": "2. Koşu",
+      "raceType": "ŞARTLI 5",
+      "distance": "2000",
+      "surface": "Kum",
+      "horse": "KAZE NI KATSU",
+      "weight": "56",
+      "hnd": "98"
+    },
+    {
+      "id": "ride-3",
+      "dateISO": "2026-12-23T16:30:00+03:00",
+      "dateLabel": "23.12.2026",
+      "time": "16:30",
+      "city": "İstanbul",
+      "raceNo": "5. Koşu",
+      "raceType": "KV Handikap 24/H1 (Şevket Belgin Koşusu)",
+      "distance": "1500",
+      "surface": "Sentetik",
+      "horse": "AMMAYAMAN",
+      "weight": "60",
+      "hnd": "96"
+    },
+    {
+      "id": "ride-4",
+      "dateISO": "2026-12-23T17:00:00+03:00",
+      "dateLabel": "23.12.2026",
+      "time": "17:00",
+      "city": "İstanbul",
+      "raceNo": "6. Koşu",
+      "raceType": "ŞARTLI 5",
+      "distance": "2000",
+      "surface": "Sentetik",
+      "horse": "NOBLE STRENGTH",
+      "weight": "56",
+      "hnd": "68"
+    }
+  ]
+}
