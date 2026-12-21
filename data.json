@@ -1,7 +1,7 @@
 {
-  "updatedAt": "21.12.2026",  "firstOffset": 90,
-  
-  "upcomingProgramLabel": "23 Aralık 2026 Çarşamba · İstanbul Veliefendi Programı",
+  "updatedAt": "21.12.2026",
+  "firstOffset": 90,
+  "upcomingProgramLabel": "22 Aralık 2026 Salı · Antalya Programı",
   "total": {
     "races": 26192,
     "first": 7202,
@@ -36,59 +36,129 @@
   "upcomingRides": [
     {
       "id": "ride-1",
+      "dateISO": "2026-12-22T17:45:00+03:00",
+      "dateLabel": "22.12.2026",
+      "time": "17:45",
+      "city": "Antalya",
+      "raceNo": "Koşu",
+      "raceType": "Maiden/DHÖW/Dişi",
+      "distance": "1400",
+      "surface": "Sentetik",
+      "horse": "KINALIIRMAK",
+      "weight": "55",
+      "hnd": "9"
+    },
+    {
+      "id": "ride-2",
+      "dateISO": "2026-12-22T21:00:00+03:00",
+      "dateLabel": "22.12.2026",
+      "time": "21:00",
+      "city": "Antalya",
+      "raceNo": "Koşu",
+      "raceType": "KV-6",
+      "distance": "1400",
+      "surface": "Sentetik",
+      "horse": "ÇAĞIM",
+      "weight": "57",
+      "hnd": "8"
+    },
+    {
+      "id": "ride-3",
       "dateISO": "2026-12-23T14:30:00+03:00",
       "dateLabel": "23.12.2026",
       "time": "14:30",
       "city": "İstanbul",
-      "raceNo": "1. Koşu",
+      "raceNo": "Koşu",
       "raceType": "ŞARTLI 4",
       "distance": "1200",
       "surface": "Kum",
       "horse": "THIS CHARMING MAN",
       "weight": "58",
-      "hnd": "60"
+      "hnd": "3"
     },
     {
-      "id": "ride-2",
+      "id": "ride-4",
       "dateISO": "2026-12-23T15:00:00+03:00",
       "dateLabel": "23.12.2026",
       "time": "15:00",
       "city": "İstanbul",
-      "raceNo": "2. Koşu",
+      "raceNo": "Koşu",
       "raceType": "ŞARTLI 5",
       "distance": "2000",
       "surface": "Kum",
       "horse": "KAZE NI KATSU",
       "weight": "56",
-      "hnd": "98"
+      "hnd": "4"
     },
     {
-      "id": "ride-3",
+      "id": "ride-5",
       "dateISO": "2026-12-23T16:30:00+03:00",
       "dateLabel": "23.12.2026",
       "time": "16:30",
       "city": "İstanbul",
-      "raceNo": "5. Koşu",
-      "raceType": "KV Handikap 24/H1 (Şevket Belgin Koşusu)",
-      "distance": "1500",
+      "raceNo": "Koşu",
+      "raceType": "Handikap 24/H",
+      "distance": "975",
       "surface": "Sentetik",
       "horse": "AMMAYAMAN",
       "weight": "60",
-      "hnd": "96"
+      "hnd": "3"
     },
     {
-      "id": "ride-4",
+      "id": "ride-6",
       "dateISO": "2026-12-23T17:00:00+03:00",
       "dateLabel": "23.12.2026",
       "time": "17:00",
       "city": "İstanbul",
-      "raceNo": "6. Koşu",
+      "raceNo": "Koşu",
       "raceType": "ŞARTLI 5",
       "distance": "2000",
       "surface": "Sentetik",
       "horse": "NOBLE STRENGTH",
       "weight": "56",
-      "hnd": "68"
+      "hnd": "5"
+    },
+    {
+      "id": "ride-7",
+      "dateISO": "2026-12-24T14:00:00+03:00",
+      "dateLabel": "24.12.2026",
+      "time": "14:00",
+      "city": "Antalya",
+      "raceNo": "Koşu",
+      "raceType": "Maiden",
+      "distance": "1500",
+      "surface": "Sentetik",
+      "horse": "FOREVER DALLAS",
+      "weight": "59",
+      "hnd": "3"
+    },
+    {
+      "id": "ride-8",
+      "dateISO": "2026-12-24T14:00:00+03:00",
+      "dateLabel": "24.12.2026",
+      "time": "14:00",
+      "city": "Antalya",
+      "raceNo": "Koşu",
+      "raceType": "Handikap 16/DHÖW/H",
+      "distance": "1400",
+      "surface": "Kum",
+      "horse": "KOCAMUTLU",
+      "weight": "51",
+      "hnd": "16"
+    },
+    {
+      "id": "ride-9",
+      "dateISO": "2026-12-25T14:00:00+03:00",
+      "dateLabel": "25.12.2026",
+      "time": "14:00",
+      "city": "İzmir",
+      "raceNo": "Koşu",
+      "raceType": "SATIŞ 1/DHÖW",
+      "distance": "1600",
+      "surface": "Kum",
+      "horse": "KOCAMUTLU",
+      "weight": "55",
+      "hnd": "17"
     }
   ]
 }
