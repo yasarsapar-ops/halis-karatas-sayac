@@ -46,7 +46,7 @@
       "surface": "Kum",
       "horse": "THIS CHARMING MAN",
       "weight": "58",
-      "hnd": "3"
+      "hnd": "60"
     },
     {
       "id": "ride-2",
@@ -60,7 +60,7 @@
       "surface": "Kum",
       "horse": "KAZE NI KATSU",
       "weight": "56",
-      "hnd": "4"
+      "hnd": "98"
     },
     {
       "id": "ride-3",
@@ -74,7 +74,7 @@
       "surface": "Sentetik",
       "horse": "AMMAYAMAN",
       "weight": "60",
-      "hnd": "3"
+      "hnd": "96"
     },
     {
       "id": "ride-4",
@@ -88,7 +88,7 @@
       "surface": "Sentetik",
       "horse": "NOBLE STRENGTH",
       "weight": "56",
-      "hnd": "5"
+      "hnd": "68"
     }
   ]
 }
