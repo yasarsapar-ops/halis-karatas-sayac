@@ -505,8 +505,34 @@
       return { passed: false, d, h, m, s, label };
     }
 
+        let lastActiveRideIds = '';
+
+    function getActiveRides() {
+      const cutoff = Date.now() - 10 * 60 * 1000;
+      return UPCOMING_RIDES.filter((r) => new Date(r.dateISO).getTime() > cutoff);
+    }
+
     function updateCountdowns() {
-      const nextRide = UPCOMING_RIDES.find((r) => new Date(r.dateISO).getTime() > Date.now()) || UPCOMING_RIDES[0];
+      const activeRides = getActiveRides();
+      const activeIds = activeRides.map((r) => r.id).join(',');
+      if (lastActiveRideIds && activeIds !== lastActiveRideIds) {
+        renderRides();
+      }
+      lastActiveRideIds = activeIds;
+
+      if (activeRides.length === 0) {
+        document.getElementById('next-horse-name').textContent = 'Yeni program bekleniyor';
+        document.getElementById('next-horse-meta').textContent = 'Sıradaki deklare açıklanınca burada görünecek';
+        document.getElementById('next-horse-surface').textContent = '-';
+        document.getElementById('next-horse-race-type').textContent = '-';
+        document.getElementById('cd-days').textContent = '--';
+        document.getElementById('cd-hours').textContent = '--';
+        document.getElementById('cd-mins').textContent = '--';
+        document.getElementById('cd-secs').textContent = '--';
+        return;
+      }
+
+      const nextRide = activeRides[0];
       const rem = formatRemaining(nextRide.dateISO);
 
       document.getElementById('next-horse-name').textContent = nextRide.horse;
@@ -528,13 +554,31 @@
 
     function renderRides() {
       const grid = document.getElementById('rides-grid');
+      const activeRides = getActiveRides();
+      lastActiveRideIds = activeRides.map((r) => r.id).join(',');
       const filtered = state.surfaceFilter === 'all'
-        ? UPCOMING_RIDES
-        : UPCOMING_RIDES.filter((r) => r.surface === state.surfaceFilter);
+        ? activeRides
+        : activeRides.filter((r) => r.surface === state.surfaceFilter);
 
       document.getElementById('rides-count-badge').textContent = `${filtered.length} Koşu`;
 
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl p-6 text-center bg-sky-950/35 border border-sky-400/20 text-emerald-100/75 text-sm">
+            Sıradaki yarış programı bekleniyor.
+          </div>
+        `;
+        document.querySelectorAll('.surface-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-surface') === state.surfaceFilter;
+          btn.className = active
+            ? 'surface-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-turf-950 transition-all'
+            : 'surface-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100/75 hover:text-white transition-all';
+        });
+        return;
+      }
+
       grid.innerHTML = filtered.map((ride) => {
+        
         const surfaceBadge = ride.surface === 'Kum'
           ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
           : 'bg-sky-500/15 text-sky-300 border-sky-400/30';
@@ -615,7 +659,8 @@
           const el = document.getElementById('upcoming-program-label');
           if (el) el.textContent = data.upcomingProgramLabel;
         }
-        if (data && Array.isArray(data.upcomingRides) && data.upcomingRides.length > 0) {
+        if (data && Array.isArray(data.upcomingRides) if (data && Array.isArray(data.upcomingRides)) {
+          ) {
           UPCOMING_RIDES.length = 0;
           data.upcomingRides.forEach((r) => UPCOMING_RIDES.push(r));
         }
