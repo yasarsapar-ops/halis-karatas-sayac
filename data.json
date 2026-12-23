@@ -36,34 +36,6 @@
   "upcomingRides": [
     {
       "id": "ride-1",
-      "dateISO": "2026-12-23T14:30:00+03:00",
-      "dateLabel": "23.12.2026",
-      "time": "14:30",
-      "city": "İstanbul",
-      "raceNo": "Koşu",
-      "raceType": "ŞARTLI 4",
-      "distance": "1200",
-      "surface": "Kum",
-      "horse": "THIS CHARMING MAN",
-      "weight": "58",
-      "hnd": "60"
-    },
-    {
-      "id": "ride-2",
-      "dateISO": "2026-12-23T15:00:00+03:00",
-      "dateLabel": "23.12.2026",
-      "time": "15:00",
-      "city": "İstanbul",
-      "raceNo": "Koşu",
-      "raceType": "ŞARTLI 5",
-      "distance": "2000",
-      "surface": "Kum",
-      "horse": "KAZE NI KATSU",
-      "weight": "56",
-      "hnd": "98"
-    },
-    {
-      "id": "ride-3",
       "dateISO": "2026-12-23T16:30:00+03:00",
       "dateLabel": "23.12.2026",
       "time": "16:30",
@@ -77,7 +49,7 @@
       "hnd": "96"
     },
     {
-      "id": "ride-4",
+      "id": "ride-2",
       "dateISO": "2026-12-23T17:00:00+03:00",
       "dateLabel": "23.12.2026",
       "time": "17:00",
