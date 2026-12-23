@@ -1,7 +1,7 @@
 {
   "updatedAt": "23.12.2026",
   "firstOffset": 90,
-  "upcomingProgramLabel": "23 Aralık 2026 Çarşamba · İstanbul Programı",
+  "upcomingProgramLabel": "Sıradaki yarış programı bekleniyor",
   "total": {
     "races": 26193,
     "first": 7203,
@@ -33,36 +33,7 @@
       "kp": 20
     }
   ],
-  "upcomingRides": [
-    {
-      "id": "ride-1",
-      "dateISO": "2026-12-23T16:30:00+03:00",
-      "dateLabel": "23.12.2026",
-      "time": "16:30",
-      "city": "İstanbul",
-      "raceNo": "Koşu",
-      "raceType": "Handikap 24/H",
-      "distance": "975",
-      "surface": "Sentetik",
-      "horse": "AMMAYAMAN",
-      "weight": "60",
-      "hnd": "96"
-    },
-    {
-      "id": "ride-2",
-      "dateISO": "2026-12-23T17:00:00+03:00",
-      "dateLabel": "23.12.2026",
-      "time": "17:00",
-      "city": "İstanbul",
-      "raceNo": "Koşu",
-      "raceType": "ŞARTLI 5",
-      "distance": "2000",
-      "surface": "Sentetik",
-      "horse": "NOBLE STRENGTH",
-      "weight": "56",
-      "hnd": "68"
-    }
-  ],
+  "upcomingRides": [],
   "countedWinKeys": [
     "23.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5"
   ]
