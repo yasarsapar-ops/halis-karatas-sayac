@@ -3,8 +3,8 @@
   "firstOffset": 90,
   "upcomingProgramLabel": "23 Aralık 2026 Çarşamba · İstanbul Programı",
   "total": {
-    "races": 26192,
-    "first": 7202,
+    "races": 26193,
+    "first": 7203,
     "second": 5063,
     "third": 3900,
     "fourth": 2949,
@@ -63,5 +63,7 @@
       "hnd": "68"
     }
   ],
-  "countedWinKeys": []
+  "countedWinKeys": [
+    "23.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5"
+  ]
 }
