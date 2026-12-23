@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALİS KARATAŞ | COUNTER</title>
+  <meta name="description" content="Halis Karataş toplam galibiyet sayacı ve önümüzdeki günlerde bineceği atlar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yasarsapar-ops.github.io/halis-karatas-sayac/" />
+  <meta property="og:title" content="HALİS KARATAŞ" />
+  <meta property="og:description" content="COUNTER" />
+  <meta property="og:image" content="https://yasarsapar-ops.github.io/halis-karatas-sayac/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HALİS KARATAŞ" />
+  <meta name="twitter:description" content="COUNTER" />
+  <meta name="twitter:image" content="https://yasarsapar-ops.github.io/halis-karatas-sayac/og-image.jpg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            turf: {
+              950: '#05120d',
+              900: '#092017',
+              800: '#0f2f22',
+              700: '#164231',
+              600: '#1f5a43',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#f5be2e',
+              500: '#d99a12',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(245, 190, 46, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(34, 197, 94, 0.12), transparent 42%),
+        linear-gradient(180deg, #05120d 0%, #071912 45%, #05120d 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    .board-card {
+      background: linear-gradient(180deg, rgba(15, 47, 34, 0.72) 0%, rgba(9, 32, 23, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .flip-digit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #162921 0%, #0b1611 49%, #08110d 50%, #101f19 100%);
+      border: 1px solid rgba(245, 190, 46, 0.35);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 0.75rem;
+      color: #f5be2e;
+      text-shadow: 0 0 18px rgba(245, 190, 46, 0.35);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .flip-digit::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.65);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .flip-bump {
+      transform: scale(1.06);
+      border-color: rgba(252, 211, 77, 0.85);
+    }
+
+    .cd-box {
+      background: rgba(5, 18, 13, 0.72);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 0.625rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface-track {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(34, 197, 94, 0.04) 0px,
+        rgba(34, 197, 94, 0.04) 24px,
+        transparent 24px,
+        transparent 48px
+      );
+    }
+
+    .title-epigraph {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-500 text-turf-950 flex items-center justify-center shadow-lg shadow-gold-400/20 shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+        </div>
+        <div class="text-center">
+          <p class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-gold-300/95 mb-0.5 text-center" style="font-family: 'Cinzel', Georgia, serif;">HİPODROMLARIN TEK BABASI</p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white text-center">HALİS KARATAŞ</h1>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 mt-1">
+            <p class="text-xs sm:text-sm text-emerald-100/70">
+              Kayıtlı İlk Yarış: <span class="text-white font-semibold">20.06.1987</span>
+            </p>
+            <span id="updated-at" class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-gold-400/15 border border-gold-400/35 text-base sm:text-lg font-extrabold font-mono tracking-wide text-gold-300 tabular-nums">23.12.2026</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div class="lg:col-span-3 board-card rounded-2xl overflow-hidden relative min-h-[260px] max-h-[380px] lg:max-h-none border-gold-400/25 shadow-xl shadow-black/30">
+        <img src="./og-image.jpg" alt="Halis Karataş" class="w-full h-full object-contain bg-black p-2" />
+        <div class="absolute inset-x-0 top-0 bg-gradient-to-b from-turf-950/90 via-turf-950/55 to-transparent p-3 pb-7">
+          <p class="text-[11px] font-semibold text-amber-100/95 tracking-wide drop-shadow">Akdeniz Derbisi Grup 1 Hatırası</p>
+          <p class="title-epigraph text-xs sm:text-sm font-bold text-gold-300 tracking-[0.14em] drop-shadow mt-0.5">EL NİNO</p>
+        </div>
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-turf-950/95 via-turf-950/55 to-transparent p-3.5 pt-10">
+          <p class="title-epigraph text-[11px] text-gold-300">SİHİRBAZ · ORDİNARYÜS</p>
+          <p class="text-xs text-emerald-100/80">Halis Karataş</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 board-card surface-track rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p id="counter-subtitle" class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-300/90">Kariyer Toplam Birincilik Sayacı</p>
+            <p class="text-xs text-emerald-100/65 mt-0.5">Kariyer galibiyet takip panosu</p>
+          </div>
+        </div>
+
+        <div class="py-2 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5 flex-wrap" id="flip-counter" aria-live="polite" aria-label="Toplam kazanılan yarış sayısı"></div>
+
+        <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+          <span class="text-xs text-emerald-200/70">Sonraki hedefe kalan</span>
+          <div class="text-xs sm:text-sm font-semibold text-gold-300 tabular-nums" id="milestone-text">7.300 hedefine 7 galibiyet</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 board-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 border-sky-400/30">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Koşacağı İlk Yarışa Kalan Zaman
+            </div>
+            <h2 id="next-horse-name" class="text-xl sm:text-2xl font-bold text-sky-300 mt-1.5 tracking-wide drop-shadow" style="font-family: 'Cinzel', Georgia, serif;">Yeni program bekleniyor</h2>
+            <p id="next-horse-meta" class="text-xs sm:text-sm text-emerald-100/75 mt-0.5">Sıradaki deklare açıklanınca burada görünecek</p>
+          </div>
+          <span id="next-horse-surface" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 shrink-0">-</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 sm:gap-2.5 text-center" id="main-countdown">
+          <div class="cd-box py-2.5 px-1">
+            <div id="cd-days" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">--</div>
+            <div class="text-[10px] sm:text-xs text-emerald-200/70 uppercase tracking-wider mt-0.5">Gün</div>
+          </div>
+          <div class="cd-box py-2.5 px-1">
+            <div id="cd-hours" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">--</div>
+            <div class="text-[10px] sm:text-xs text-emerald-200/70 uppercase tracking-wider mt-0.5">Saat</div>
+          </div>
+          <div class="cd-box py-2.5 px-1">
+            <div id="cd-mins" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">--</div>
+            <div class="text-[10px] sm:text-xs text-emerald-200/70 uppercase tracking-wider mt-0.5">Dakika</div>
+          </div>
+          <div class="cd-box py-2.5 px-1">
+            <div id="cd-secs" class="font-mono text-2xl sm:text-3xl font-extrabold text-gold-300">--</div>
+            <div class="text-[10px] sm:text-xs text-emerald-200/70 uppercase tracking-wider mt-0.5">Saniye</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100/75 pt-2 border-t border-white/10">
+          <span id="next-horse-race-type">-</span>
+          <span class="text-gold-300/90 font-medium">Canlı geri sayım · Yeni zafer yolda</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="board-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 border-gold-400/30">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center shrink-0">
+            <span class="font-mono text-lg font-extrabold text-gold-300">#1</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300/90">Türkiye Sıralaması</p>
+            <p class="text-base sm:text-lg font-extrabold text-white mt-0.5">1. Sırada</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shrink-0">Tarihi Rekor</span>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      <div class="board-card rounded-2xl p-4 sm:p-5">
+        <p class="text-xs font-medium text-emerald-200/70">Toplam Koşu</p>
+        <p id="kpi-races" class="font-mono text-2xl sm:text-3xl font-extrabold text-white mt-1 tabular-nums">26.193</p>
+        <p id="kpi-races-sub" class="text-xs text-emerald-100/60 mt-1">16.089 İngiliz · 10.103 Arap</p>
+      </div>
+      <div class="board-card rounded-2xl p-4 sm:p-5">
+        <p class="text-xs font-medium text-emerald-200/70">Kazanma Oranı</p>
+        <p id="kpi-winrate" class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1 tabular-nums">%27,5</p>
+        <p id="kpi-winrate-sub" class="text-xs text-emerald-100/60 mt-1">7.293 birincilik</p>
+      </div>
+      <div class="board-card rounded-2xl p-4 sm:p-5">
+        <p class="text-xs font-medium text-emerald-200/70">İlk 4 (Tabela) Oranı</p>
+        <p id="kpi-top4" class="font-mono text-2xl sm:text-3xl font-extrabold text-gold-300 mt-1 tabular-nums">%73,0</p>
+        <p id="kpi-top4-sub" class="text-xs text-emerald-100/60 mt-1">5.063 ik. · 3.900 üç. · 2.949 dö.</p>
+      </div>
+      <div class="board-card rounded-2xl p-4 sm:p-5">
+        <p class="text-xs font-medium text-emerald-200/70">Toplam İkramiye</p>
+        <p id="kpi-earnings" class="font-mono text-xl sm:text-2xl font-extrabold text-white mt-1 tabular-nums">₺938,1M</p>
+        <p id="kpi-earnings-sub" class="text-xs text-emerald-100/60 mt-1">KP Ortalaması: 20</p>
+      </div>
+    </section>
+
+    <section class="board-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            Önümüzdeki Günlerde Bineceği Atlar
+            <span id="rides-count-badge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0 Koşu</span>
+          </h2>
+          <p id="upcoming-program-label" class="text-xs sm:text-sm text-emerald-100/70 mt-0.5">Sıradaki yarış programı bekleniyor</p>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-turf-950/90 border border-white/10 self-start sm:self-auto" role="group" aria-label="Pist filtresi">
+          <button data-surface="all" type="button" class="surface-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-turf-950 transition-all">Tümü</button>
+          <button data-surface="Kum" type="button" class="surface-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100/75 hover:text-white transition-all">Kum</button>
+          <button data-surface="Sentetik" type="button" class="surface-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100/75 hover:text-white transition-all">Sentetik</button>
+        </div>
+      </div>
+
+      <div id="rides-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </div>
+
+    <script>
+    const STATS = {
+      all: {
+        label: 'Tüm Zamanlar',
+        subtitle: 'Kariyer Toplam Birincilik Sayacı',
+        firstOffset: 90,
+        total: { races: 26193, first: 7203, second: 5063, third: 3900, fourth: 2949, earnings: 938146077, kp: 20 },
+        breeds: [
+          { name: 'İngiliz', races: 16089, first: 4382, second: 3091, third: 2346, fourth: 1838, earnings: 648946309, kp: 19 },
+          { name: 'Arap', races: 10103, first: 2820, second: 1972, third: 1554, fourth: 1111, earnings: 289199768, kp: 20 },
+        ],
+      },
+    };
+
+    const UPCOMING_RIDES = [];
+    const state = { period: 'all', surfaceFilter: 'all' };
+    let lastActiveRideIds = '';
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString('tr-TR');
+    }
+
+    function fmtCompactTRY(n) {
+      if (n >= 1e6) return '₺' + (n / 1e6).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'M';
+      return '₺' + Number(n || 0).toLocaleString('tr-TR');
+    }
+
+    function fmtPct(num, den) {
+      if (!den) return '%0,0';
+      return '%' + ((num / den) * 100).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function getDisplayedWins() {
+      const ds = STATS[state.period];
+      return ds.total.first + (typeof ds.firstOffset === 'number' ? ds.firstOffset : 0);
+    }
+
+    function renderFlipDigits(targetVal, animate = false) {
+      const container = document.getElementById('flip-counter');
+      if (!container) return;
+      container.innerHTML = '';
+      for (const ch of fmtNum(targetVal)) {
+        if (ch === '.') {
+          const sep = document.createElement('span');
+          sep.className = 'font-mono text-3xl sm:text-5xl font-extrabold text-gold-400/70 pb-1 select-none';
+          sep.textContent = '.';
+          container.appendChild(sep);
+        } else {
+          const box = document.createElement('span');
+          box.className = 'flip-digit font-mono w-11 h-16 sm:w-14 sm:h-20 xl:w-[3.75rem] xl:h-[5rem] text-3xl sm:text-5xl font-extrabold select-none';
+          box.textContent = ch;
+          if (animate) {
+            box.classList.add('flip-bump');
+            setTimeout(() => box.classList.remove('flip-bump'), 220);
+          }
+          container.appendChild(box);
+        }
+      }
+      const label = document.createElement('span');
+      label.className = 'ml-1 sm:ml-2 self-end pb-1.5 text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-300/90';
+      label.textContent = '1.lik';
+      container.appendChild(label);
+    }
+
+    function renderHeaderAndKPI(animateCounter = false) {
+      const ds = STATS[state.period];
+      const displayedWins = getDisplayedWins();
+      document.getElementById('counter-subtitle').textContent = ds.subtitle;
+      renderFlipDigits(displayedWins, animateCounter);
+      const nextMilestone = Math.ceil((displayedWins + 1) / 50) * 50;
+      document.getElementById('milestone-text').textContent = `${fmtNum(nextMilestone)} hedefine ${fmtNum(nextMilestone - displayedWins)} galibiyet`;
+      const t = ds.total;
+      const top4 = t.first + t.second + t.third + t.fourth;
+      document.getElementById('kpi-races').textContent = fmtNum(t.races);
+      document.getElementById('kpi-races-sub').textContent = `${fmtNum(ds.breeds[0].races)} İngiliz · ${fmtNum(ds.breeds[1].races)} Arap`;
+      document.getElementById('kpi-winrate').textContent = fmtPct(t.first, t.races);
+      document.getElementById('kpi-winrate-sub').textContent = `${fmtNum(displayedWins)} birincilik`;
+      document.getElementById('kpi-top4').textContent = fmtPct(top4, t.races);
+      document.getElementById('kpi-top4-sub').textContent = `${fmtNum(t.second)} ik. · ${fmtNum(t.third)} üç. · ${fmtNum(t.fourth)} dö.`;
+      document.getElementById('kpi-earnings').textContent = fmtCompactTRY(t.earnings);
+      document.getElementById('kpi-earnings-sub').textContent = `KP Ortalaması: ${t.kp}`;
+    }
+
+    function formatRemaining(targetISO) {
+      const diff = new Date(targetISO).getTime() - Date.now();
+      if (diff <= 0) return { passed: true, d: 0, h: 0, m: 0, s: 0, label: 'Başladı' };
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      return { passed: false, d, h, m, s, label: d > 0 ? `${d}g ${h}s ${m}d` : `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` };
+    }
+
+    function getActiveRides() {
+      const cutoff = Date.now() - 10 * 60 * 1000;
+      return UPCOMING_RIDES.filter((r) => new Date(r.dateISO).getTime() > cutoff);
+    }
+
+    function updateCountdowns() {
+      const activeRides = getActiveRides();
+      const activeIds = activeRides.map((r) => r.id).join(',');
+      if (lastActiveRideIds && activeIds !== lastActiveRideIds) renderRides();
+      lastActiveRideIds = activeIds;
+
+      if (activeRides.length === 0) {
+        document.getElementById('next-horse-name').textContent = 'Yeni program bekleniyor';
+        document.getElementById('next-horse-meta').textContent = 'Sıradaki deklare açıklanınca burada görünecek';
+        document.getElementById('next-horse-surface').textContent = '-';
+        document.getElementById('next-horse-race-type').textContent = '-';
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach((id) => { document.getElementById(id).textContent = '--'; });
+        return;
+      }
+
+      const nextRide = activeRides[0];
+      const rem = formatRemaining(nextRide.dateISO);
+      document.getElementById('next-horse-name').textContent = nextRide.horse;
+      document.getElementById('next-horse-meta').textContent = `${nextRide.dateLabel} · ${nextRide.time} · ${nextRide.city} ${nextRide.raceNo}`;
+      document.getElementById('next-horse-surface').textContent = `${nextRide.distance} ${nextRide.surface}`;
+      document.getElementById('next-horse-race-type').textContent = `${nextRide.raceType} · Kilo ${nextRide.weight} · Hnd ${nextRide.hnd}`;
+      document.getElementById('cd-days').textContent = String(rem.d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(rem.h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(rem.m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(rem.s).padStart(2, '0');
+
+      document.querySelectorAll('[data-ride-cd]').forEach((el) => {
+        const r = formatRemaining(el.getAttribute('data-ride-cd'));
+        el.textContent = r.passed ? 'Başladı' : r.label;
+      });
+    }
+
+    function renderRides() {
+      const grid = document.getElementById('rides-grid');
+      const activeRides = getActiveRides();
+      lastActiveRideIds = activeRides.map((r) => r.id).join(',');
+      const filtered = state.surfaceFilter === 'all' ? activeRides : activeRides.filter((r) => r.surface === state.surfaceFilter);
+      document.getElementById('rides-count-badge').textContent = `${filtered.length} Koşu`;
+
+      grid.innerHTML = filtered.length === 0
+        ? `<div class="col-span-full rounded-2xl p-6 text-center bg-sky-950/35 border border-sky-400/20 text-emerald-100/75 text-sm">Sıradaki yarış programı bekleniyor.</div>`
+        : filtered.map((ride) => {
+            const surfaceBadge = ride.surface === 'Kum' ? 'bg-amber-500/15 text-amber-300 border-amber-400/30' : 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+            const rem = formatRemaining(ride.dateISO);
+            return `
+              <article class="rounded-2xl p-4 sm:p-5 bg-sky-950/35 border border-sky-400/25 hover:border-sky-300/55 transition-all flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="font-mono font-bold px-2 py-0.5 rounded-md bg-white/10 text-white">${ride.time}</span>
+                      <span class="text-emerald-200/80 font-medium">${ride.city} · ${ride.raceNo}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border ${surfaceBadge}">${ride.distance} ${ride.surface}</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-lg sm:text-xl font-bold text-sky-300 tracking-wide drop-shadow" style="font-family: 'Cinzel', Georgia, serif;">${ride.horse}</h3>
+                      <p class="text-xs text-emerald-100/70 mt-0.5">${ride.raceType}</p>
+                    </div>
+                    <span class="font-mono text-xs px-2 py-1 rounded-lg bg-turf-900 border border-emerald-500/25 text-emerald-300 shrink-0 tabular-nums" data-ride-cd="${ride.dateISO}">${rem.passed ? 'Başladı' : rem.label}</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10 text-xs text-emerald-100/80 tabular-nums">
+                  <div class="flex items-center gap-3">
+                    <span>Kilo: <strong class="text-white">${ride.weight}</strong></span>
+                    <span>Hnd: <strong class="text-gold-300">${ride.hnd}</strong></span>
+                  </div>
+                </div>
+              </article>`;
+          }).join('');
+
+      document.querySelectorAll('.surface-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-surface') === state.surfaceFilter;
+        btn.className = active
+          ? 'surface-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-turf-950 transition-all'
+          : 'surface-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100/75 hover:text-white transition-all';
+      });
+    }
+
+    document.querySelectorAll('.surface-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.surfaceFilter = btn.getAttribute('data-surface');
+        renderRides();
+      });
+    });
+
+    async function loadLiveData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.firstOffset === 'number') STATS.all.firstOffset = data.firstOffset;
+        if (data && data.total && typeof data.total.first === 'number') STATS.all.total = data.total;
+        if (data && Array.isArray(data.breeds) && data.breeds.length === 2) STATS.all.breeds = data.breeds;
+        if (data && data.updatedAt) document.getElementById('updated-at').textContent = data.updatedAt;
+        if (data && data.upcomingProgramLabel) document.getElementById('upcoming-program-label').textContent = data.upcomingProgramLabel;
+        if (data && Array.isArray(data.upcomingRides)) {
+          UPCOMING_RIDES.length = 0;
+          data.upcomingRides.forEach((r) => UPCOMING_RIDES.push(r));
+        }
+        renderHeaderAndKPI(false);
+        renderRides();
+        updateCountdowns();
+      } catch (_) {}
+    }
+
+    renderHeaderAndKPI(false);
+    renderRides();
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+    loadLiveData();
+  </script>
+</body>
+</html>
