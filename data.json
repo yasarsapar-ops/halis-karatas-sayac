@@ -1,7 +1,7 @@
 {
   "updatedAt": "24.12.2026",
   "firstOffset": 90,
-  "upcomingProgramLabel": "Sıradaki yarış programı bekleniyor",
+  "upcomingProgramLabel": "26 Aralık 2026 Cumartesi · İstanbul Programı",
   "total": {
     "races": 26193,
     "first": 7203,
@@ -33,7 +33,64 @@
       "kp": 20
     }
   ],
-  "upcomingRides": [],
+  "upcomingRides": [
+    {
+      "id": "ride-1",
+      "dateISO": "2026-12-26T19:00:00+03:00",
+      "dateLabel": "26.12.2026",
+      "time": "19:00",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "Maiden/Dişi",
+      "distance": "1500",
+      "surface": "Sentetik",
+      "horse": "MONTEVERA",
+      "weight": "57",
+      "hnd": "-"
+    },
+    {
+      "id": "ride-2",
+      "dateISO": "2026-12-26T19:30:00+03:00",
+      "dateLabel": "26.12.2026",
+      "time": "19:30",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "KV-6",
+      "distance": "2000",
+      "surface": "Sentetik",
+      "horse": "EFLAH",
+      "weight": "59,5",
+      "hnd": "97"
+    },
+    {
+      "id": "ride-3",
+      "dateISO": "2026-12-26T20:00:00+03:00",
+      "dateLabel": "26.12.2026",
+      "time": "20:00",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "ŞARTLI 5",
+      "distance": "1400",
+      "surface": "Sentetik",
+      "horse": "GIANT WAVE",
+      "weight": "60",
+      "hnd": "67"
+    },
+    {
+      "id": "ride-4",
+      "dateISO": "2026-12-26T21:00:00+03:00",
+      "dateLabel": "26.12.2026",
+      "time": "21:00",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "Maiden/Dişi",
+      "distance": "1500",
+      "surface": "Sentetik",
+      "horse": "APPROPRIATE GUEST",
+      "weight": "57",
+      "hnd": "-"
+    }
+  ],
   "countedWinKeys": [
     "23.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5",
     "24.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5"
