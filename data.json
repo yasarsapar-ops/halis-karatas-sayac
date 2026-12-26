@@ -1,10 +1,10 @@
 {
   "updatedAt": "26.12.2026",
   "firstOffset": 90,
-  "upcomingProgramLabel": "26 Aralık 2026 Cumartesi · İstanbul Programı",
+  "upcomingProgramLabel": "Sıradaki yarış programı bekleniyor",
   "total": {
-    "races": 26195,
-    "first": 7205,
+    "races": 26196,
+    "first": 7206,
     "second": 5063,
     "third": 3900,
     "fourth": 2949,
@@ -33,26 +33,12 @@
       "kp": 20
     }
   ],
-  "upcomingRides": [
-    {
-      "id": "ride-1",
-      "dateISO": "2026-12-26T21:00:00+03:00",
-      "dateLabel": "26.12.2026",
-      "time": "21:00",
-      "city": "İstanbul",
-      "raceNo": "Koşu",
-      "raceType": "Maiden/Dişi",
-      "distance": "1500",
-      "surface": "Sentetik",
-      "horse": "APPROPRIATE GUEST",
-      "weight": "57",
-      "hnd": "-"
-    }
-  ],
+  "upcomingRides": [],
   "countedWinKeys": [
     "23.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5",
     "24.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5",
     "26.12.2026|ISTANBUL|GIANT WAVE|SARTLI 5",
-    "26.12.2026|ISTANBUL|EFLAH|KV-6"
+    "26.12.2026|ISTANBUL|EFLAH|KV-6",
+    "26.12.2026|ISTANBUL|APPROPRIATE GUEST|MAIDEN/D"
   ]
 }
