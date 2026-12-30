@@ -1,7 +1,7 @@
 {
   "updatedAt": "30.12.2026",
   "firstOffset": 90,
-  "upcomingProgramLabel": "30 Aralık 2026 Çarşamba · İstanbul Programı",
+  "upcomingProgramLabel": "Sıradaki yarış programı bekleniyor",
   "total": {
     "races": 26196,
     "first": 7206,
@@ -33,22 +33,7 @@
       "kp": 20
     }
   ],
-  "upcomingRides": [
-    {
-      "id": "ride-1",
-      "dateISO": "2026-12-30T15:30:00+03:00",
-      "dateLabel": "30.12.2026",
-      "time": "15:30",
-      "city": "İstanbul",
-      "raceNo": "Koşu",
-      "raceType": "Handikap 17/H",
-      "distance": "2000",
-      "surface": "Kum",
-      "horse": "LIVE YOUR FREEDOM",
-      "weight": "57",
-      "hnd": "78"
-    }
-  ],
+  "upcomingRides": [],
   "countedWinKeys": [
     "23.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5",
     "24.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5",
