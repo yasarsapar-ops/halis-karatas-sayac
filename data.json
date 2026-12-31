@@ -1,7 +1,7 @@
 {
-  "updatedAt": "30.12.2026",
+  "updatedAt": "31.12.2026",
   "firstOffset": 90,
-  "upcomingProgramLabel": "Sıradaki yarış programı bekleniyor",
+  "upcomingProgramLabel": "2 Ocak 2027 Cumartesi · İstanbul Programı",
   "total": {
     "races": 26196,
     "first": 7206,
@@ -33,7 +33,78 @@
       "kp": 20
     }
   ],
-  "upcomingRides": [],
+  "upcomingRides": [
+    {
+      "id": "ride-1",
+      "dateISO": "2027-01-02T18:30:00+03:00",
+      "dateLabel": "02.01.2027",
+      "time": "18:30",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "ŞARTLI 3/Dişi",
+      "distance": "2000",
+      "surface": "Sentetik",
+      "horse": "WHISPER OF VICTORY",
+      "weight": "54",
+      "hnd": "95"
+    },
+    {
+      "id": "ride-2",
+      "dateISO": "2027-01-02T19:00:00+03:00",
+      "dateLabel": "02.01.2027",
+      "time": "19:00",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "ŞARTLI 3/DHÖW/Dişi",
+      "distance": "1400",
+      "surface": "Sentetik",
+      "horse": "ESİNİN KIZI",
+      "weight": "55,5",
+      "hnd": "89"
+    },
+    {
+      "id": "ride-3",
+      "dateISO": "2027-01-02T19:30:00+03:00",
+      "dateLabel": "02.01.2027",
+      "time": "19:30",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "Handikap 21/DHÖ/H",
+      "distance": "1500",
+      "surface": "Sentetik",
+      "horse": "DOĞUYURT",
+      "weight": "56,5",
+      "hnd": "73"
+    },
+    {
+      "id": "ride-4",
+      "dateISO": "2027-01-02T20:30:00+03:00",
+      "dateLabel": "02.01.2027",
+      "time": "20:30",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "Handikap 15/H",
+      "distance": "1300",
+      "surface": "Sentetik",
+      "horse": "THIEF IN MARRAKESH",
+      "weight": "56,5",
+      "hnd": "54"
+    },
+    {
+      "id": "ride-5",
+      "dateISO": "2027-01-02T21:00:00+03:00",
+      "dateLabel": "02.01.2027",
+      "time": "21:00",
+      "city": "İstanbul",
+      "raceNo": "Koşu",
+      "raceType": "Handikap 15/H",
+      "distance": "1500",
+      "surface": "Sentetik",
+      "horse": "STERN COMMANDER",
+      "weight": "55",
+      "hnd": "42"
+    }
+  ],
   "countedWinKeys": [
     "23.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5",
     "24.12.2026|ISTANBUL|NOBLE STRENGTH|SARTLI 5",
