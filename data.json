@@ -103,6 +103,48 @@
       "horse": "STERN COMMANDER",
       "weight": "55",
       "hnd": "42"
+    },
+    {
+      "id": "ride-6",
+      "dateISO": "2027-01-03T16:30:00+03:00",
+      "dateLabel": "03.01.2027",
+      "time": "16:30",
+      "city": "İzmir",
+      "raceNo": "Koşu",
+      "raceType": "ŞARTLI 3/DHÖW",
+      "distance": "1400",
+      "surface": "Kum",
+      "horse": "BİR EDA",
+      "weight": "54",
+      "hnd": "74"
+    },
+    {
+      "id": "ride-7",
+      "dateISO": "2027-01-03T17:00:00+03:00",
+      "dateLabel": "03.01.2027",
+      "time": "17:00",
+      "city": "İzmir",
+      "raceNo": "Koşu",
+      "raceType": "Koşu",
+      "distance": "1600",
+      "surface": "Kum",
+      "horse": "ALMIGHTY ESPRIT",
+      "weight": "58",
+      "hnd": "99"
+    },
+    {
+      "id": "ride-8",
+      "dateISO": "2027-01-03T17:30:00+03:00",
+      "dateLabel": "03.01.2027",
+      "time": "17:30",
+      "city": "İzmir",
+      "raceNo": "Koşu",
+      "raceType": "ŞARTLI 5",
+      "distance": "1400",
+      "surface": "Kum",
+      "horse": "GOLDEN CITY",
+      "weight": "54",
+      "hnd": "61"
     }
   ],
   "countedWinKeys": [
