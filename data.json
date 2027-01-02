@@ -3,28 +3,28 @@
   "firstOffset": 90,
   "upcomingProgramLabel": "2 Ocak 2027 Cumartesi · İstanbul Programı",
   "total": {
-    "races": 26203,
-    "first": 7207,
+    "races": 26206,
+    "first": 7208,
     "second": 5065,
     "third": 3901,
     "fourth": 275,
-    "earnings": 942552454,
+    "earnings": 943344454,
     "kp": 20
   },
   "breeds": [
     {
       "name": "İngiliz",
-      "races": 16098,
-      "first": 4385,
+      "races": 16099,
+      "first": 4386,
       "second": 3093,
       "third": 2347,
       "fourth": 272,
-      "earnings": 652518686,
+      "earnings": 653310686,
       "kp": 0
     },
     {
       "name": "Arap",
-      "races": 10104,
+      "races": 10106,
       "first": 2821,
       "second": 1972,
       "third": 1554,
@@ -111,6 +111,7 @@
     "26.12.2026|ISTANBUL|GIANT WAVE|SARTLI 5",
     "26.12.2026|ISTANBUL|EFLAH|KV-6",
     "26.12.2026|ISTANBUL|APPROPRIATE GUEST|MAIDEN/D",
-    "02.01.2027|ISTANBUL|WHISPER OF VICTORY|SARTLI 3/D"
+    "02.01.2027|ISTANBUL|WHISPER OF VICTORY|SARTLI 3/D",
+    "02.01.2027|ISTANBUL|THIEF IN MARRAKESH|HND. 15"
   ]
 }
